@@ -1,0 +1,232 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 /* Fonts and the cream dotted background now live in\
+   ../site/site-wide.css (paste that first, once, for the\
+   whole site). This file only holds the About layout. */\
+\
+\
+/* =====================================================\
+   ABOUT PAGE: paste everything below at the BOTTOM of\
+   Design > Edit CSS.\
+   Colors: text #6e2517 on the site-wide cream grid\
+   (background and dots come from site-wide.css)\
+   ===================================================== */\
+\
+/* ---------- Desktop (designed at 1440px) ---------- */\
+.vl-about \{\
+  position: relative;\
+  -webkit-box-sizing: border-box;\
+  box-sizing: border-box;\
+  width: 100%;\
+  min-height: 100vh;\
+  padding: 0 40px 72px 40px;\
+  background: transparent;\
+  color: #6e2517;\
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;\
+  font-size: 20px;\
+  line-height: 24px;\
+  font-weight: 400;\
+  white-space: normal;\
+  text-align: left;\
+\}\
+.vl-about div,\
+.vl-about p,\
+.vl-about h1,\
+.vl-about h3,\
+.vl-about ul,\
+.vl-about li,\
+.vl-about a,\
+.vl-about img \{\
+  -webkit-box-sizing: border-box;\
+  box-sizing: border-box;\
+\}\
+\
+/* Back link, top right */\
+.vl-about .vl-back \{\
+  position: absolute;\
+  top: 26px;\
+  right: 40px;\
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;\
+  font-size: 20px;\
+  line-height: 24px;\
+  font-weight: 500;\
+  letter-spacing: -0.01em;\
+  text-transform: uppercase;\
+  color: #6e2517 !important;\
+  text-decoration: none !important;\
+  border: 0 !important;\
+\}\
+.vl-about .vl-back-short \{ display: none; \}\
+\
+/* Name */\
+/* The name's size and placement come from site-wide.css\
+   (Part C), so it sits in the same spot on every page. */\
+\
+/* Photo + links | bio */\
+.vl-about .vl-main \{\
+  display: -webkit-box;\
+  display: -webkit-flex;\
+  display: flex;\
+  -webkit-align-items: flex-start;\
+  align-items: flex-start;\
+  width: 1020px;\
+  max-width: 100%;\
+  margin: 96px auto 0 auto;\
+\}\
+.vl-about .vl-media,\
+.vl-about .vl-bio \{\
+  width: 480px;\
+  max-width: 100%;\
+  -webkit-flex: 0 1 480px;\
+  flex: 0 1 480px;\
+  min-width: 0;\
+\}\
+.vl-about .vl-bio \{ margin-left: 60px; \}\
+\
+/* Photo box keeps the 480 x 330 shape at any width */\
+.vl-about .vl-photo \{\
+  position: relative;\
+  width: 100%;\
+  height: 0;\
+  padding-bottom: 68.75%;\
+  border-radius: 8px;\
+  overflow: hidden;\
+\}\
+.vl-about .vl-photo a,\
+.vl-about .vl-photo img \{\
+  position: absolute !important;\
+  top: 0 !important;\
+  left: 0 !important;\
+  display: block !important;\
+  width: 100% !important;\
+  height: 100% !important;\
+  max-width: none !important;\
+  margin: 0 !important;\
+  padding: 0 !important;\
+\}\
+.vl-about .vl-photo img \{ object-fit: cover; \}\
+\
+/* Links: wavy underline on the words, plain arrow */\
+.vl-about a \{\
+  color: #6e2517 !important;\
+  text-decoration: none !important;\
+  border: 0 !important;\
+\}\
+.vl-about .vl-u \{\
+  text-decoration-line: underline;\
+  text-decoration-style: wavy;\
+  text-decoration-color: #6e2517;\
+  text-decoration-thickness: 1px;\
+  text-underline-offset: 4px;\
+\}\
+.vl-about a:hover .vl-u \{ text-decoration-style: solid; \}\
+\
+.vl-about .vl-links \{\
+  margin-top: 24px;\
+  font-size: 20px;\
+  line-height: 24px;\
+\}\
+.vl-about .vl-links a \{\
+  display: table;\
+  margin: 0 0 20px 0;\
+\}\
+\
+/* Bio */\
+.vl-about .vl-bio p \{\
+  margin: 0 0 14px 0;\
+  padding: 0;\
+  font-size: 20px;\
+  line-height: 24px;\
+\}\
+.vl-about .vl-bio p:last-child \{ margin-bottom: 0; \}\
+\
+/* Three lists */\
+.vl-about .vl-lists \{\
+  display: -webkit-box;\
+  display: -webkit-flex;\
+  display: flex;\
+  -webkit-justify-content: center;\
+  justify-content: center;\
+  -webkit-align-items: flex-start;\
+  align-items: flex-start;\
+  margin-top: 76px;\
+\}\
+.vl-about .vl-list \{ margin: 0 52px; \}\
+.vl-about .vl-list h3 \{\
+  margin: 0 0 4px 0;\
+  padding: 0;\
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;\
+  font-size: 14px;\
+  line-height: 16px;\
+  font-weight: 700;\
+  letter-spacing: 0;\
+  text-transform: uppercase;\
+  text-decoration: underline;\
+  color: #6e2517;\
+\}\
+.vl-about .vl-list ul \{\
+  margin: 0;\
+  padding: 0;\
+  list-style: none;\
+\}\
+.vl-about .vl-list li \{\
+  margin: 0;\
+  padding: 0;\
+  list-style: none;\
+  font-size: 20px;\
+  line-height: 24px;\
+\}\
+.vl-about .vl-list li:before \{ content: none; \}\
+\
+/* ---------- Mobile (designed at 414px) ----------\
+   Same rules twice: once for narrow windows, once for\
+   Cargo's body.mobile class on phones. */\
+@media (max-width: 768px) \{\
+  .vl-about \{ padding: 0 22px 60px 22px; \}\
+  .vl-about .vl-back \{ top: 26px; right: 28px; font-size: 16px; line-height: 20px; \}\
+  .vl-about .vl-back-long \{ display: none; \}\
+  .vl-about .vl-back-short \{ display: inline; \}\
+  .vl-about .vl-main \{ display: block; width: 100%; margin-top: 38px; \}\
+  .vl-about .vl-media,\
+  .vl-about .vl-bio \{ width: 100%; \}\
+  .vl-about .vl-bio \{ margin: 40px 0 0 0; \}\
+  .vl-about .vl-links \{ font-size: 18px; line-height: 22px; \}\
+  .vl-about .vl-bio p \{ font-size: 18px; line-height: 22px; \}\
+  .vl-about .vl-lists \{\
+    -webkit-flex-wrap: wrap;\
+    flex-wrap: wrap;\
+    -webkit-justify-content: flex-start;\
+    justify-content: flex-start;\
+    margin-top: 40px;\
+  \}\
+  .vl-about .vl-list \{ margin: 0; width: 217px; \}\
+  .vl-about .vl-list + .vl-list \{ width: 150px; \}\
+  .vl-about .vl-list.vl-list-wide \{ width: 100%; margin-top: 40px; \}\
+  .vl-about .vl-list li \{ font-size: 18px; line-height: 22px; \}\
+\}\
+body.mobile .vl-about \{ padding: 0 22px 60px 22px; \}\
+body.mobile .vl-about .vl-back \{ top: 26px; right: 28px; font-size: 16px; line-height: 20px; \}\
+body.mobile .vl-about .vl-back-long \{ display: none; \}\
+body.mobile .vl-about .vl-back-short \{ display: inline; \}\
+body.mobile .vl-about .vl-main \{ display: block; width: 100%; margin-top: 38px; \}\
+body.mobile .vl-about .vl-media,\
+body.mobile .vl-about .vl-bio \{ width: 100%; \}\
+body.mobile .vl-about .vl-bio \{ margin: 40px 0 0 0; \}\
+body.mobile .vl-about .vl-links \{ font-size: 18px; line-height: 22px; \}\
+body.mobile .vl-about .vl-bio p \{ font-size: 18px; line-height: 22px; \}\
+body.mobile .vl-about .vl-lists \{\
+  -webkit-flex-wrap: wrap;\
+  flex-wrap: wrap;\
+  -webkit-justify-content: flex-start;\
+  justify-content: flex-start;\
+  margin-top: 40px;\
+\}\
+body.mobile .vl-about .vl-list \{ margin: 0; width: 217px; \}\
+body.mobile .vl-about .vl-list + .vl-list \{ width: 150px; \}\
+body.mobile .vl-about .vl-list.vl-list-wide \{ width: 100%; margin-top: 40px; \}\
+body.mobile .vl-about .vl-list li \{ font-size: 18px; line-height: 22px; \}}

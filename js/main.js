@@ -32,8 +32,23 @@
     }
     var select = page.querySelector('.vl-select');
     if (select) { select.value = tag; }
+    /* Mobile dropdown: show the chosen industry and close the menu */
+    var label = page.querySelector('.vl-drop-label');
+    for (i = 0; i < pills.length; i++) {
+      if (label && pills[i].getAttribute('data-filter') === tag) { label.innerHTML = pills[i].innerHTML; }
+    }
+    closeMenus();
     var empty = page.querySelector('.vl-empty');
     if (empty) { if (shown === 0) { addClass(empty, 'vl-show'); } else { removeClass(empty, 'vl-show'); } }
+  }
+
+  function closeMenus() {
+    var open = document.querySelectorAll('.vl-filter.vl-open');
+    for (var j = 0; j < open.length; j++) {
+      removeClass(open[j], 'vl-open');
+      var b = open[j].querySelector('.vl-drop');
+      if (b) { b.setAttribute('aria-expanded', 'false'); }
+    }
   }
 
   /* ---------- Lightbox ---------- */
@@ -88,6 +103,42 @@
     if (lastFocus) { try { lastFocus.focus(); } catch (e) {} }
   }
 
+  /* ---------- Thumbnails: make sure each one has its picture ----------
+     Some views (Cargo's mobile view included) can drop the inline
+     background. Re-apply it from data-full; nothing is moved. */
+  function paintThumbs() {
+    var cards = document.querySelectorAll('.vl-work .vl-email[data-full]');
+    for (var i = 0; i < cards.length; i++) {
+      var crop = cards[i].querySelector('.vl-crop');
+      if (!crop) { continue; }
+      var bg = window.getComputedStyle(crop).backgroundImage;
+      if (!bg || bg === 'none') {
+        crop.style.backgroundImage = 'url("' + cards[i].getAttribute('data-full') + '")';
+      }
+    }
+  }
+  /* Underline only the tab for the page you're on, worked out from
+     the address, so every work page can share the same tab HTML. */
+  function markActiveTab() {
+    var here = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    var tabs = document.querySelectorAll('.vl-work .vl-tab');
+    var match = null, i;
+    for (i = 0; i < tabs.length; i++) {
+      var path = (tabs[i].getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/\/+$/, '').toLowerCase();
+      if (path && path === here) { match = tabs[i]; }
+    }
+    if (!match) { return; }
+    for (i = 0; i < tabs.length; i++) {
+      if (tabs[i] === match) { addClass(tabs[i], 'vl-tab-active'); } else { removeClass(tabs[i], 'vl-tab-active'); }
+    }
+  }
+  function refresh() { paintThumbs(); markActiveTab(); }
+  refresh();
+  document.addEventListener('DOMContentLoaded', refresh);
+  window.addEventListener('load', refresh);
+  window.addEventListener('resize', refresh);
+  setInterval(refresh, 1500);
+
   /* ---------- Events (delegated, so they survive page changes) ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -98,6 +149,16 @@
       closeLightbox();
       return;
     }
+    var drop = closest(t, 'vl-drop');
+    if (drop && closest(drop, 'vl-work')) {
+      e.preventDefault();
+      var f = closest(drop, 'vl-filter');
+      var wasOpen = f && hasClass(f, 'vl-open');
+      closeMenus();
+      if (f && !wasOpen) { addClass(f, 'vl-open'); drop.setAttribute('aria-expanded', 'true'); }
+      return;
+    }
+    if (!closest(t, 'vl-filter')) { closeMenus(); }
     var pill = closest(t, 'vl-pill');
     if (pill && closest(pill, 'vl-work')) {
       e.preventDefault();
@@ -123,6 +184,7 @@
 
   document.addEventListener('keydown', function (e) {
     var k = e.key || e.keyCode;
+    if (k === 'Escape' || k === 'Esc' || k === 27) { closeMenus(); }
     if (box && (k === 'Escape' || k === 'Esc' || k === 27)) { closeLightbox(); return; }
     if (!box && (k === 'Enter' || k === 13 || k === ' ' || k === 32)) {
       var card = closest(e.target, 'vl-email');

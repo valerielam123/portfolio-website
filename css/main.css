@@ -247,6 +247,17 @@
 .vl-work .vl-pill:hover { background: #f6effc; }
 .vl-work .vl-pill.vl-on { background: #ece0f7; }
 .vl-work .vl-select { display: none; }
+.vl-work .vl-drop-wrap,
+.vl-work .vl-pills {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.vl-work .vl-drop { display: none; }
 
 /* ---------- Email grid ---------- */
 .vl-work .vl-grid {
@@ -266,7 +277,8 @@
   cursor: zoom-in;
   outline: none;
 }
-.vl-work .vl-email.vl-hide { display: none; }
+.vl-work .vl-email.vl-hide,
+body.mobile .vl-work .vl-email.vl-hide { display: none !important; }
 /* The crop: a fixed-shape box (301 x 473 in Figma) that shows
    the top of the full email. */
 .vl-work .vl-crop {
@@ -379,18 +391,24 @@ body.vl-noscroll { overflow: hidden; }
   .vl-work .vl-intro { max-width: 340px; margin-top: 26px; }
   .vl-work .vl-folder { margin-top: 46px; }
   .vl-work .vl-tabs { height: 49px; padding: 0 16px; }
-  .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: underline; text-underline-offset: 4px; }
-  .vl-work .vl-tab.vl-tab-active { height: 50px; }
+  .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: none; }
+  .vl-work .vl-tab.vl-tab-active { height: 50px; text-decoration: underline; text-underline-offset: 4px; }
   .vl-work .vl-linkedin { display: none; }
   .vl-work .vl-linkedin-mob { display: block; }
   .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }
   .vl-work .vl-stats { display: none; }
   .vl-work .vl-filter { margin-top: 0; }
-  .vl-work .vl-filter-label { font-size: 16px; }
+  .vl-work .vl-filter-label { font-size: 16px; margin-right: 20px; }
   .vl-work .vl-pill { display: none; }
-  .vl-work .vl-select { display: block; height: 32px; padding: 0 34px 0 16px; background: #ffffff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%236e2517'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #d6c3ec; border-radius: 999px; color: #6e2517; font-family: "Inter", Arial, sans-serif; font-size: 16px; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+  .vl-work .vl-drop { display: block; height: 32px; padding: 0 34px 0 16px; cursor: pointer; line-height: 30px; background: #ffffff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%236e2517'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #d6c3ec; border-radius: 999px; color: #6e2517; font-family: "Inter", Arial, sans-serif; font-size: 16px; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+  .vl-work .vl-drop-wrap { position: relative; display: block; }
+  .vl-work .vl-pills { display: none; position: absolute; top: 38px; left: 0; z-index: 30; min-width: 200px; padding: 6px; background: #ffffff; border: 1px solid #d6c3ec; border-radius: 14px; box-shadow: 0 8px 24px rgba(110, 37, 23, 0.12); }
+  .vl-work .vl-filter.vl-open .vl-pills { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; }
+  .vl-work .vl-filter.vl-open .vl-pill { display: block; width: 100%; margin: 0; padding: 10px 12px; border: 0; border-radius: 10px; text-align: left; font-size: 16px; }
+  .vl-work .vl-pill[data-filter="all"] { -webkit-box-ordinal-group: 0; -webkit-order: -1; order: -1; }
   .vl-work .vl-grid { margin: 30px -9px 0 -9px; }
-  .vl-work .vl-email { width: 50%; padding: 0 9px; margin-bottom: 18px; }
+  .vl-work .vl-email { display: block !important; width: 50% !important; padding: 0 9px; margin-bottom: 18px; }
+  .vl-work .vl-crop { display: block !important; width: 100% !important; height: 0 !important; padding-bottom: 157% !important; background-size: cover !important; background-position: top center !important; }
   .vl-lightbox-inner { margin: 80px auto 40px auto; }
 }
 body.mobile .vl-work { padding: 0 0 40px 0; }
@@ -398,18 +416,24 @@ body.mobile .vl-work .vl-about-link { top: 26px; right: 28px; font-size: 16px; l
 body.mobile .vl-work .vl-intro { max-width: 340px; margin-top: 26px; }
 body.mobile .vl-work .vl-folder { margin-top: 46px; }
 body.mobile .vl-work .vl-tabs { height: 49px; padding: 0 16px; }
-body.mobile .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: underline; text-underline-offset: 4px; }
-body.mobile .vl-work .vl-tab.vl-tab-active { height: 50px; }
+body.mobile .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: none; }
+body.mobile .vl-work .vl-tab.vl-tab-active { height: 50px; text-decoration: underline; text-underline-offset: 4px; }
 body.mobile .vl-work .vl-linkedin { display: none; }
 body.mobile .vl-work .vl-linkedin-mob { display: block; }
 body.mobile .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }
 body.mobile .vl-work .vl-stats { display: none; }
 body.mobile .vl-work .vl-filter { margin-top: 0; }
-body.mobile .vl-work .vl-filter-label { font-size: 16px; }
+body.mobile .vl-work .vl-filter-label { font-size: 16px; margin-right: 20px; }
 body.mobile .vl-work .vl-pill { display: none; }
-body.mobile .vl-work .vl-select { display: block; height: 32px; padding: 0 34px 0 16px; background: #ffffff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%236e2517'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #d6c3ec; border-radius: 999px; color: #6e2517; font-family: "Inter", Arial, sans-serif; font-size: 16px; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+body.mobile .vl-work .vl-drop { display: block; height: 32px; padding: 0 34px 0 16px; cursor: pointer; line-height: 30px; background: #ffffff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%236e2517'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #d6c3ec; border-radius: 999px; color: #6e2517; font-family: "Inter", Arial, sans-serif; font-size: 16px; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+body.mobile .vl-work .vl-drop-wrap { position: relative; display: block; }
+body.mobile .vl-work .vl-pills { display: none; position: absolute; top: 38px; left: 0; z-index: 30; min-width: 200px; padding: 6px; background: #ffffff; border: 1px solid #d6c3ec; border-radius: 14px; box-shadow: 0 8px 24px rgba(110, 37, 23, 0.12); }
+body.mobile .vl-work .vl-filter.vl-open .vl-pills { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; }
+body.mobile .vl-work .vl-filter.vl-open .vl-pill { display: block; width: 100%; margin: 0; padding: 10px 12px; border: 0; border-radius: 10px; text-align: left; font-size: 16px; }
+body.mobile .vl-work .vl-pill[data-filter="all"] { -webkit-box-ordinal-group: 0; -webkit-order: -1; order: -1; }
 body.mobile .vl-work .vl-grid { margin: 30px -9px 0 -9px; }
-body.mobile .vl-work .vl-email { width: 50%; padding: 0 9px; margin-bottom: 18px; }
+body.mobile .vl-work .vl-email { display: block !important; width: 50% !important; padding: 0 9px; margin-bottom: 18px; }
+body.mobile .vl-work .vl-crop { display: block !important; width: 100% !important; height: 0 !important; padding-bottom: 157% !important; background-size: cover !important; background-position: top center !important; }
 body.mobile .vl-lightbox-inner { margin: 80px auto 40px auto; }
 
 /* ---------- Placeholder pages (Web, Personal) ---------- */

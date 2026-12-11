@@ -116,9 +116,13 @@ body .vl-work h1.vl-title {
 @media (max-width: 768px) {
   .vl-title,
   .vl-about .vl-title,
-  .vl-work .vl-title { padding-top: 68px; font-size: 62px; }
+  .vl-work .vl-title,
+  body .vl-about h1.vl-title,
+  body .vl-work h1.vl-title { padding-top: 68px; font-size: 62px; }
 }
 body.mobile .vl-title,
 body.mobile .vl-about .vl-title,
-body.mobile .vl-work .vl-title { padding-top: 68px; font-size: 62px; }
+body.mobile .vl-work .vl-title,
+body.mobile .vl-about h1.vl-title,
+body.mobile .vl-work h1.vl-title { padding-top: 68px; font-size: 62px; }
 /* ===== end of PART C ===== */

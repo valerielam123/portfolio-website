@@ -112,7 +112,11 @@
   font-weight: 400;
 }
 .vl-work .vl-tab + .vl-tab + .vl-tab { background: #fbf8f3; }
-.vl-work .vl-tab:hover { background: #ffffff; }
+/* The Personal tab's cream rule above is more specific than a plain
+   :hover or .vl-tab-active, so name it here too or it stays cream. */
+.vl-work .vl-tab:hover,
+.vl-work .vl-tab + .vl-tab + .vl-tab:hover,
+.vl-work .vl-tab + .vl-tab + .vl-tab.vl-tab-active { background: #ffffff; }
 .vl-work .vl-tab.vl-tab-active {
   height: 79px;
   margin-bottom: -1px;
@@ -437,10 +441,6 @@ body.mobile .vl-work .vl-crop { display: block !important; width: 100% !importan
 body.mobile .vl-lightbox-inner { margin: 80px auto 40px auto; }
 
 /* ---------- Placeholder pages (Web, Personal) ---------- */
-/* When the active tab isn't the first one, round the panel's
-   top-left corner too. */
-.vl-work-web .vl-panel,
-.vl-work-personal .vl-panel { border-radius: 16px; }
 .vl-work .vl-placeholder {
   max-width: 560px;
   margin: 80px auto 0 auto;

@@ -536,10 +536,18 @@ body.mobile .vl-lightbox-inner { margin: 80px auto 40px auto; }
   font-size: 18px;
   line-height: 24px;
   color: #6e2517;
-  text-decoration: underline;
+  text-decoration: none;
+}
+/* Same as the About page links: wavy underline on the words only,
+   straight on hover. */
+.vl-work .vl-project-back .vl-u {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #6e2517;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.vl-work .vl-project-back:hover { text-decoration-style: wavy; }
+.vl-work .vl-project-back:hover .vl-u { text-decoration-style: solid; }
 .vl-work .vl-project-page-title {
   margin: 28px 0 32px 0;
   padding: 0;

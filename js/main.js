@@ -77,7 +77,7 @@
     box.innerHTML = '<button class="vl-lightbox-close" type="button" aria-label="Close">&times;</button><div class="vl-lightbox-inner"><img alt=""></div>';
     var big = box.querySelector('.vl-lightbox-inner img');
     big.src = src;
-    big.alt = card.getAttribute('title') || '';
+    big.alt = card.getAttribute('aria-label') || card.getAttribute('title') || '';
     document.body.appendChild(box);
     /* Hiding the scrollbar makes the page wider; pad the right
        edge by the scrollbar's width so nothing moves. */

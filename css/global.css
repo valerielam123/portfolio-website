@@ -7,7 +7,7 @@
    Upload each font file (see README) and paste its URL
    in place of the PASTE_..._URL placeholder.
    ===================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @font-face {
   font-family: "Canela Web";

@@ -399,7 +399,7 @@ body.vl-noscroll { overflow: hidden; }
   .vl-work .vl-tab.vl-tab-active { height: 50px; text-decoration: underline; text-underline-offset: 4px; }
   .vl-work .vl-linkedin { display: none; }
   .vl-work .vl-linkedin-mob { display: block; }
-  .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }
+  .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0 0 16px 16px; box-shadow: none; }
   .vl-work .vl-stats { display: none; }
   .vl-work .vl-filter { margin-top: 0; }
   .vl-work .vl-filter-label { font-size: 16px; margin-right: 20px; }
@@ -424,7 +424,7 @@ body.mobile .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px;
 body.mobile .vl-work .vl-tab.vl-tab-active { height: 50px; text-decoration: underline; text-underline-offset: 4px; }
 body.mobile .vl-work .vl-linkedin { display: none; }
 body.mobile .vl-work .vl-linkedin-mob { display: block; }
-body.mobile .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; box-shadow: none; }
+body.mobile .vl-work .vl-panel { min-height: 600px; padding: 30px 25px 40px 25px; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0 0 16px 16px; box-shadow: none; }
 body.mobile .vl-work .vl-stats { display: none; }
 body.mobile .vl-work .vl-filter { margin-top: 0; }
 body.mobile .vl-work .vl-filter-label { font-size: 16px; margin-right: 20px; }
@@ -458,3 +458,117 @@ body.mobile .vl-lightbox-inner { margin: 80px auto 40px auto; }
 }
 .vl-work .vl-placeholder p { margin: 0 0 12px 0; }
 .vl-work .vl-placeholder a { color: #6e2517; text-underline-offset: 4px; }
+
+/* ---------- Web page: project grid (Figma "Desktop - Folders - Web") ----------
+   Two columns of 571px cards with a 90px gap, centered in the
+   1392px panel (80px in from each side). One column on phones. */
+.vl-work .vl-projects {
+  display: -ms-grid;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -webkit-column-gap: clamp(24px, 7.3%, 90px);
+  column-gap: clamp(24px, 7.3%, 90px);
+  row-gap: 50px;
+  max-width: 1232px;
+  margin: 0 auto;
+}
+.vl-work .vl-project {
+  display: block;
+  min-width: 0;
+  color: #6e2517;
+  text-decoration: none;
+  outline: none;
+}
+.vl-work .vl-project-img {
+  position: relative;
+  -webkit-transition: box-shadow 0.25s ease, -webkit-transform 0.25s ease;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  aspect-ratio: 571 / 342;
+  overflow: hidden;
+  background: #d9d9d9;
+  border: 1px solid #6e2517;
+  border-radius: 10px;
+}
+.vl-work .vl-project-img img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+/* Figma crops this photo to the band around the ball and player */
+.vl-work .vl-project-vitacoco .vl-project-img img { object-position: center 64.5%; }
+.vl-work .vl-project-title {
+  margin: 24px 0 0 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 28px;
+  line-height: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  color: #6e2517;
+}
+/* Same hover as the email thumbnails: lavender glow and a 2px lift,
+   desktop only (mouse + wide screen). Keyboard focus gets the same
+   ring the emails use. */
+@media (hover: hover) and (min-width: 769px) {
+  .vl-work .vl-project:hover .vl-project-img {
+    box-shadow: 0 0 15px rgba(222, 196, 239, 0.5);
+    -webkit-transform: translateY(-2px);
+    transform: translateY(-2px);
+  }
+}
+.vl-work .vl-project:focus-visible .vl-project-img { box-shadow: 0 0 0 2px #d6c3ec; }
+
+/* ---------- Web project pages (web-*.html) ---------- */
+.vl-work .vl-project-page {
+  max-width: 1232px;
+  margin: 0 auto;
+}
+.vl-work .vl-project-back {
+  display: inline-block;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  color: #6e2517;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vl-work .vl-project-back:hover { text-decoration-style: wavy; }
+.vl-work .vl-project-page-title {
+  margin: 28px 0 32px 0;
+  padding: 0;
+  font-family: "Canela Web", Georgia, serif;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 400;
+  text-align: center;
+  color: #6e2517;
+}
+.vl-work .vl-project-desc {
+  max-width: 760px;
+  margin: 40px auto 0 auto;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #6e2517;
+}
+.vl-work .vl-project-desc p { margin: 0 0 16px 0; }
+
+@media (max-width: 768px) {
+  .vl-work .vl-projects { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+  .vl-work .vl-project-title { margin-top: 16px; font-size: 20px; }
+  .vl-work .vl-project-back { font-size: 16px; }
+  .vl-work .vl-project-page-title { margin: 20px 0 24px 0; font-size: 36px; }
+  .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
+}
+body.mobile .vl-work .vl-projects { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+body.mobile .vl-work .vl-project-title { margin-top: 16px; font-size: 20px; }
+body.mobile .vl-work .vl-project-back { font-size: 16px; }
+body.mobile .vl-work .vl-project-page-title { margin: 20px 0 24px 0; font-size: 36px; }
+body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }

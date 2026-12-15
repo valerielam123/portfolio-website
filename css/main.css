@@ -392,7 +392,7 @@ body.vl-noscroll { overflow: hidden; }
 @media (max-width: 768px) {
   .vl-work { padding: 0 0 40px 0; }
   .vl-work .vl-about-link { top: 26px; right: 28px; font-size: 16px; line-height: 20px; }
-  .vl-work .vl-intro { max-width: 340px; margin-top: 26px; }
+  .vl-work .vl-intro { max-width: max(340px, calc(100% - 50px)); text-wrap: pretty; margin-top: 26px; }
   .vl-work .vl-folder { margin-top: 46px; }
   .vl-work .vl-tabs { height: 49px; padding: 0 16px; }
   .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: none; }
@@ -417,7 +417,7 @@ body.vl-noscroll { overflow: hidden; }
 }
 body.mobile .vl-work { padding: 0 0 40px 0; }
 body.mobile .vl-work .vl-about-link { top: 26px; right: 28px; font-size: 16px; line-height: 20px; }
-body.mobile .vl-work .vl-intro { max-width: 340px; margin-top: 26px; }
+body.mobile .vl-work .vl-intro { max-width: max(340px, calc(100% - 50px)); text-wrap: pretty; margin-top: 26px; }
 body.mobile .vl-work .vl-folder { margin-top: 46px; }
 body.mobile .vl-work .vl-tabs { height: 49px; padding: 0 16px; }
 body.mobile .vl-work .vl-tab { width: 33.333%; height: 46px; margin-right: 10px; border-radius: 16px 16px 0 0; box-shadow: 4px 0 0 #d8d2c6; font-size: 20px; text-decoration: none; }
@@ -580,3 +580,81 @@ body.mobile .vl-work .vl-project-title { margin-top: 16px; font-size: 20px; }
 body.mobile .vl-work .vl-project-back { font-size: 16px; }
 body.mobile .vl-work .vl-project-page-title { margin: 20px 0 24px 0; font-size: 36px; }
 body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
+
+/* ---------- Project detail layout (Figma "Desktop - Folders - Web - LS") ----------
+   Title, medium + description, then a gallery of full and half-width
+   tiles. Each image's crop is set inline on the page. */
+.vl-work .vl-detail {
+  max-width: 1232px;
+  margin: 0 auto;
+}
+.vl-work .vl-detail-title {
+  margin: 28px 0 0 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 48px;
+  line-height: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  color: #6e2517;
+}
+.vl-work .vl-detail-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 875px;
+  margin: 60px auto 0 auto;
+  font-size: 20px;
+  line-height: normal;
+}
+.vl-work .vl-detail-medium { flex: none; }
+.vl-work .vl-detail-medium h3 {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: #6e2517;
+}
+.vl-work .vl-detail-medium p { margin: 0; }
+.vl-work .vl-detail-desc { flex: 0 1 614px; margin: 0; }
+.vl-work .vl-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 1000px;
+  margin: 90px auto 0 auto;
+}
+.vl-work .vl-shot {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 1000 / 450;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d9d9d9;
+}
+.vl-work .vl-shot-half { grid-column: auto; aspect-ratio: 495 / 450; }
+.vl-work .vl-shot img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+}
+@media (max-width: 768px) {
+  .vl-work .vl-detail-title { margin-top: 20px; font-size: 32px; }
+  .vl-work .vl-detail-info { display: block; margin-top: 40px; }
+  .vl-work .vl-detail-desc { margin-top: 25px; }
+  .vl-work .vl-gallery { gap: 3.64px; margin-top: 40px; }
+  .vl-work .vl-shot { border-radius: 3.64px; }
+}
+body.mobile .vl-work .vl-detail-title { margin-top: 20px; font-size: 32px; }
+body.mobile .vl-work .vl-detail-info { display: block; margin-top: 40px; }
+body.mobile .vl-work .vl-detail-desc { margin-top: 25px; }
+body.mobile .vl-work .vl-gallery { gap: 3.64px; margin-top: 40px; }
+body.mobile .vl-work .vl-shot { border-radius: 3.64px; }

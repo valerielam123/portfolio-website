@@ -609,7 +609,7 @@ body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
   font-size: 20px;
   line-height: normal;
 }
-.vl-work .vl-detail-medium { flex: none; }
+.vl-work .vl-detail-medium { flex: none; max-width: 216px; }
 .vl-work .vl-detail-medium h3 {
   margin: 0;
   padding: 0;
@@ -624,6 +624,8 @@ body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
 }
 .vl-work .vl-detail-medium p { margin: 0; }
 .vl-work .vl-detail-desc { flex: 0 1 614px; margin: 0; }
+.vl-work .vl-detail-desc p { margin: 0; }
+.vl-work .vl-detail-desc p + p { margin-top: 24px; }
 .vl-work .vl-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -640,6 +642,18 @@ body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
   background: #d9d9d9;
 }
 .vl-work .vl-shot-half { grid-column: auto; aspect-ratio: 495 / 450; }
+.vl-work .vl-shot-video { aspect-ratio: 16 / 9; background: #c4c4c4; }
+.vl-work .vl-shot-video video,
+.vl-work .vl-shot-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
 .vl-work .vl-shot img {
   position: absolute;
   display: block;
@@ -648,12 +662,14 @@ body.mobile .vl-work .vl-project-desc { margin-top: 28px; font-size: 18px; }
 }
 @media (max-width: 768px) {
   .vl-work .vl-detail-title { margin-top: 20px; font-size: 32px; }
+  .vl-work .vl-detail-title-long { font-size: clamp(22px, 7.3vw, 32px); }
   .vl-work .vl-detail-info { display: block; margin-top: 40px; }
   .vl-work .vl-detail-desc { margin-top: 25px; }
   .vl-work .vl-gallery { gap: 3.64px; margin-top: 40px; }
   .vl-work .vl-shot { border-radius: 3.64px; }
 }
 body.mobile .vl-work .vl-detail-title { margin-top: 20px; font-size: 32px; }
+body.mobile .vl-work .vl-detail-title-long { font-size: clamp(22px, 7.3vw, 32px); }
 body.mobile .vl-work .vl-detail-info { display: block; margin-top: 40px; }
 body.mobile .vl-work .vl-detail-desc { margin-top: 25px; }
 body.mobile .vl-work .vl-gallery { gap: 3.64px; margin-top: 40px; }

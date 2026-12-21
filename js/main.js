@@ -66,12 +66,14 @@
     var m = /url\(["']?([^"')]+)["']?\)/.exec(bg || '');
     return m ? m[1] : '';
   }
+  /* Email thumbnails and any .vl-zoom image open the lightbox. */
+  function zoomCard(el) { return closest(el, 'vl-email') || closest(el, 'vl-zoom'); }
   function openLightbox(card) {
     var src = cardSrc(card);
     if (!src) { return; }
     lastFocus = card;
     box = document.createElement('div');
-    box.className = 'vl-lightbox';
+    box.className = 'vl-lightbox' + (hasClass(card, 'vl-zoom') ? ' vl-lightbox-wide' : '');
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.innerHTML = '<button class="vl-lightbox-close" type="button" aria-label="Close">&times;</button><div class="vl-lightbox-inner"><img alt=""></div>';
@@ -165,7 +167,7 @@
       applyFilter(closest(pill, 'vl-work'), pill.getAttribute('data-filter'));
       return;
     }
-    var card = closest(t, 'vl-email');
+    var card = zoomCard(t);
     if (card && closest(card, 'vl-work')) {
       /* Stop Cargo's own image zoom from opening as well. */
       e.preventDefault();
@@ -187,7 +189,7 @@
     if (k === 'Escape' || k === 'Esc' || k === 27) { closeMenus(); }
     if (box && (k === 'Escape' || k === 'Esc' || k === 27)) { closeLightbox(); return; }
     if (!box && (k === 'Enter' || k === 13 || k === ' ' || k === 32)) {
-      var card = closest(e.target, 'vl-email');
+      var card = zoomCard(e.target);
       if (card) { e.preventDefault(); openLightbox(card); }
     }
   });

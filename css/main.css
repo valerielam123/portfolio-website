@@ -674,3 +674,110 @@ body.mobile .vl-work .vl-detail-info { display: block; margin-top: 40px; }
 body.mobile .vl-work .vl-detail-desc { margin-top: 25px; }
 body.mobile .vl-work .vl-gallery { gap: 3.64px; margin-top: 40px; }
 body.mobile .vl-work .vl-shot { border-radius: 3.64px; }
+
+/* ---------- Extra sections on a project page (American Born Chinese) ----------
+   Mahjong card sets, book spreads and prints. Phones show the cards and
+   prints in a different order, as in the Figma mobile design. */
+.vl-work .vl-tiles {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.vl-work .vl-tile {
+  grid-column: auto;
+  aspect-ratio: 492 / 329;
+  border-radius: 0;
+  background: transparent;
+}
+.vl-work .vl-detail-section { max-width: 1000px; margin: 68px auto 0 auto; }
+.vl-work .vl-detail-subtitle {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 28px;
+  line-height: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  color: #6e2517;
+}
+.vl-work .vl-detail-note {
+  max-width: 614px;
+  margin: 20px auto 0 auto;
+  font-size: 20px;
+  line-height: normal;
+  text-align: center;
+}
+.vl-work .vl-books,
+.vl-work .vl-prints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 40px;
+}
+.vl-work .vl-book { grid-column: auto; aspect-ratio: 4 / 3; border-radius: 5px; }
+.vl-work .vl-prints { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11.4px; }
+.vl-work .vl-print { grid-column: auto; aspect-ratio: 191 / 271; border-radius: 5.7px; }
+.vl-work .vl-detail-section .vl-gallery { margin-top: 10px; }
+@media (max-width: 768px) {
+  .vl-work .vl-tiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .vl-work .vl-tile:nth-child(-n+2) { order: 1; }
+  .vl-work .vl-detail-section { margin-top: 25px; }
+  .vl-work .vl-detail-subtitle { font-size: 22px; text-align: left; }
+  .vl-work .vl-detail-note { margin-top: 12px; max-width: none; text-align: left; }
+  .vl-work .vl-books { grid-template-columns: minmax(0, 1fr); gap: 3.5px; margin-top: 25px; }
+  .vl-work .vl-book { border-radius: 1.82px; }
+  .vl-work .vl-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 25px; }
+  .vl-work .vl-print { border-radius: 5.25px; }
+  .vl-work .vl-print:nth-child(n+3) { order: 2; }
+  .vl-work .vl-print:nth-child(6),
+  .vl-work .vl-print:nth-child(7) { order: 1; }
+  .vl-work .vl-print:nth-child(n+8) { order: 3; }
+  .vl-work .vl-print:nth-child(5) { order: 4; }
+  .vl-work .vl-detail-section .vl-gallery { margin-top: 4px; }
+}
+body.mobile .vl-work .vl-tiles { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+body.mobile .vl-work .vl-tile:nth-child(-n+2) { order: 1; }
+body.mobile .vl-work .vl-detail-section { margin-top: 25px; }
+body.mobile .vl-work .vl-detail-subtitle { font-size: 22px; text-align: left; }
+body.mobile .vl-work .vl-detail-note { margin-top: 12px; max-width: none; text-align: left; }
+body.mobile .vl-work .vl-books { grid-template-columns: minmax(0, 1fr); gap: 3.5px; margin-top: 25px; }
+body.mobile .vl-work .vl-book { border-radius: 1.82px; }
+body.mobile .vl-work .vl-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 25px; }
+body.mobile .vl-work .vl-print { border-radius: 5.25px; }
+body.mobile .vl-work .vl-print:nth-child(n+3) { order: 2; }
+body.mobile .vl-work .vl-print:nth-child(6),
+body.mobile .vl-work .vl-print:nth-child(7) { order: 1; }
+body.mobile .vl-work .vl-print:nth-child(n+8) { order: 3; }
+body.mobile .vl-work .vl-print:nth-child(5) { order: 4; }
+body.mobile .vl-work .vl-detail-section .vl-gallery { margin-top: 4px; }
+
+/* ---------- Images that open larger (.vl-zoom, book spreads) ----------
+   Same lightbox and hover as the email thumbnails, but wider so the
+   text is readable. On phones a spread opens at about twice the screen
+   width: one page fills the screen and you swipe for the other. */
+.vl-work .vl-zoom {
+  cursor: pointer;
+  cursor: -webkit-zoom-in;
+  cursor: zoom-in;
+  outline: none;
+  -webkit-transition: box-shadow 0.25s ease, -webkit-transform 0.25s ease;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.vl-work .vl-zoom:focus-visible { box-shadow: 0 0 0 2px #d6c3ec; }
+@media (hover: hover) and (min-width: 769px) {
+  .vl-work .vl-zoom:hover {
+    box-shadow: 0 0 15px rgba(222, 196, 239, 0.5);
+    -webkit-transform: translateY(-2px);
+    transform: translateY(-2px);
+  }
+}
+.vl-lightbox-wide .vl-lightbox-inner { width: 1200px; max-width: calc(100% - 160px); }
+.vl-lightbox-wide .vl-lightbox-inner img { aspect-ratio: 4 / 3; background: #ffffff; }
+@media (max-width: 768px) {
+  .vl-lightbox-wide { overflow: auto; }
+  .vl-lightbox-wide .vl-lightbox-inner { width: 184vw; max-width: none; margin: 0; padding: 80px 16px 40px 16px; box-sizing: content-box; }
+}
+body.mobile .vl-lightbox-wide { overflow: auto; }
+body.mobile .vl-lightbox-wide .vl-lightbox-inner { width: 184vw; max-width: none; margin: 0; padding: 80px 16px 40px 16px; box-sizing: content-box; }

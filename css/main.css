@@ -781,3 +781,61 @@ body.mobile .vl-work .vl-detail-section .vl-gallery { margin-top: 4px; }
 }
 body.mobile .vl-lightbox-wide { overflow: auto; }
 body.mobile .vl-lightbox-wide .vl-lightbox-inner { width: 184vw; max-width: none; margin: 0; padding: 80px 16px 40px 16px; box-sizing: content-box; }
+
+/* ---------- CacheCash project page (Figma "Desktop - Folders - Web - CC") ---------- */
+.vl-work .vl-detail-facts {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 15px;
+}
+.vl-work .vl-detail-cc .vl-cc-logo {
+  width: 65%;
+  max-width: 650px;
+  aspect-ratio: 650 / 204;
+  margin: 68px auto 0 auto;
+  border-radius: 0;
+  background: #ffffff;
+}
+/* White, so no gray edge shows around the mostly white images */
+.vl-work .vl-detail-cc .vl-shot { background: #ffffff; }
+.vl-work .vl-detail-cc .vl-detail-note { max-width: 804px; }
+.vl-work .vl-cc-colors {
+  display: grid;
+  grid-template-columns: minmax(0, 488fr) minmax(0, 500fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+.vl-work .vl-cc-colors .vl-shot { grid-column: auto; aspect-ratio: auto; border-radius: 5px; }
+.vl-work .vl-cc-colors .vl-cc-color { aspect-ratio: 488 / 547; }
+.vl-work .vl-cc-elements {
+  display: grid;
+  grid-template-columns: minmax(0, 496fr) minmax(0, 482fr);
+  align-items: start;
+  gap: 21.5px;
+  margin-top: 40px;
+}
+.vl-work .vl-cc-elements .vl-shot { grid-column: auto; border-radius: 0; background: #ffffff; }
+.vl-work .vl-cc-elements .vl-cc-shapes { aspect-ratio: 429 / 453; }
+.vl-work .vl-cc-elements .vl-cc-illustrations { aspect-ratio: 561 / 332; }
+.vl-work .vl-cc-elements .vl-cc-icons { aspect-ratio: 711 / 347; }
+.vl-work .vl-cc-responsive { display: grid; gap: 40px; margin-top: 40px; }
+.vl-work .vl-cc-wide { aspect-ratio: 1000 / 744; }
+@media (max-width: 768px) {
+  .vl-work .vl-detail-facts { flex-direction: row; flex-wrap: wrap; gap: 15px 45px; }
+  .vl-work .vl-detail-cc .vl-cc-logo { width: 100%; margin-top: 3.64px; }
+  .vl-work .vl-detail-cc .vl-detail-section { margin-top: 40px; }
+  .vl-work .vl-cc-colors { gap: 4.4px; margin-top: 25px; }
+  .vl-work .vl-cc-elements { display: block; margin-top: 25px; }
+  .vl-work .vl-cc-elements > div + div { margin-top: 7.8px; }
+  .vl-work .vl-cc-colors .vl-shot { border-radius: 3.64px; }
+  .vl-work .vl-cc-responsive { gap: 25px; margin-top: 25px; }
+}
+body.mobile .vl-work .vl-detail-facts { flex-direction: row; flex-wrap: wrap; gap: 15px 45px; }
+body.mobile .vl-work .vl-detail-cc .vl-cc-logo { width: 100%; margin-top: 3.64px; }
+body.mobile .vl-work .vl-detail-cc .vl-detail-section { margin-top: 40px; }
+body.mobile .vl-work .vl-cc-colors { gap: 4.4px; margin-top: 25px; }
+body.mobile .vl-work .vl-cc-elements { display: block; margin-top: 25px; }
+body.mobile .vl-work .vl-cc-elements > div + div { margin-top: 7.8px; }
+body.mobile .vl-work .vl-cc-colors .vl-shot { border-radius: 3.64px; }
+body.mobile .vl-work .vl-cc-responsive { gap: 25px; margin-top: 25px; }

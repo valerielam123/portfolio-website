@@ -502,6 +502,12 @@ body.mobile .vl-lightbox-inner { margin: 80px auto 40px auto; }
 }
 /* Figma crops this photo to the band around the ball and player */
 .vl-work .vl-project-vitacoco .vl-project-img img { object-position: center 64.5%; }
+/* Web page: two large projects, one above the other (desktop) */
+@media (min-width: 769px) {
+  .vl-work-web .vl-projects { grid-template-columns: minmax(0, 1fr); max-width: 1000px; }
+  .vl-work-web .vl-projects .vl-project-img { aspect-ratio: 1000 / 555; }
+  .vl-work-web .vl-projects .vl-project-vitacoco .vl-project-img img { object-position: center 61%; }
+}
 .vl-work .vl-project-title {
   margin: 24px 0 0 0;
   padding: 0;

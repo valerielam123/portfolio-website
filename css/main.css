@@ -940,3 +940,123 @@ body.mobile .vl-work .vl-vc-scroll-mobile { flex: none; height: 584px; }
 @media (prefers-reduced-motion: reduce) {
   .vl-work .vl-vc-screen video { display: none; }
 }
+
+/* ---------- AquaTru project page ----------
+   Builds on the Vita Coco styles above (vl-vc-compare, vl-vc-full,
+   vl-vc-scroll). js/aquatru.js moves the carousel and switches the pages. */
+.vl-work .vl-at-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3%;
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 90px auto 0 auto;
+  padding: 70px 5%;
+  border-radius: 10px;
+  background: #157a93;
+}
+.vl-work .vl-at-hero img { width: 22.75%; height: auto; border-radius: 14px; }
+.vl-work .vl-at-hero img:nth-child(odd) { transform: translateY(-24px); }
+.vl-work .vl-at-hero img:nth-child(even) { transform: translateY(24px); }
+.vl-work .vl-at-compare { gap: 4%; background: #d5eef7; }
+.vl-work .vl-at-compare .vl-vc-compare-desktop { width: 67%; }
+.vl-work .vl-at-compare .vl-vc-compare-mobile { width: 29%; }
+.vl-work .vl-at-live { margin: 20px 0 0 0; font-size: 20px; text-align: center; }
+.vl-work .vl-at-live a { color: inherit; }
+.vl-work .vl-at-stack { display: grid; gap: 12px; margin-top: 40px; }
+.vl-work .vl-at-stack img {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d5e6ec;
+  border-radius: 10px;
+}
+/* Carousel: data-pos is each card's distance from the middle one */
+.vl-work .vl-at-day {
+  margin-top: 40px;
+  padding: 50px 0 34px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d5eef7;
+}
+.vl-work .vl-at-day-track { position: relative; width: 46%; margin: 0 auto; aspect-ratio: 1152 / 1056; }
+.vl-work .vl-at-day-track img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.3% / 2.5%;
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+.vl-work .vl-at-day-track img[data-pos="0"] { z-index: 2; opacity: 1; }
+.vl-work .vl-at-day-track img[data-pos="1"] { opacity: 0.5; transform: translateX(100%) scale(0.87); }
+.vl-work .vl-at-day-track img[data-pos="-1"] { opacity: 0.5; transform: translateX(-100%) scale(0.87); }
+.vl-work .vl-at-day-track img[data-pos="2"] { transform: translateX(195%) scale(0.87); }
+.vl-work .vl-at-day-track img[data-pos="-2"] { transform: translateX(-195%) scale(0.87); }
+.vl-work .vl-at-day-nav { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+.vl-work .vl-at-day-nav button {
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #005466;
+  font: 400 28px/1 "Inter", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+/* Same look as the filter pills on the email page */
+.vl-work .vl-at-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.vl-work .vl-at-tabs button {
+  margin: 0;
+  padding: 5px 12px;
+  background: #ffffff;
+  border: 1px solid #d6c3ec;
+  border-radius: 999px;
+  color: #6e2517;
+  font: 400 15px/20px "Inter", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.vl-work .vl-at-tabs button:hover { background: #f6effc; }
+.vl-work .vl-at-tabs button[aria-selected="true"] { background: #ece0f7; }
+.vl-work .vl-detail-at .vl-vc-full { margin-top: 30px; }
+.vl-work .vl-detail-at .vl-vc-full[hidden] { display: none; }
+/* Each long design is cut into pieces that overlap slightly, so no seam shows */
+.vl-work .vl-detail-at .vl-vc-scroll-desktop img + img { margin-top: -0.5556%; }
+.vl-work .vl-detail-at .vl-vc-scroll-mobile img + img { margin-top: -0.5333%; }
+@media (max-width: 768px) {
+  .vl-work .vl-at-hero { flex-wrap: wrap; gap: 16px; margin-top: 40px; padding: 24px; border-radius: 3.64px; }
+  .vl-work .vl-at-hero img:nth-child(n) { width: calc(50% - 8px); border-radius: 10px; transform: none; }
+  .vl-work .vl-at-compare { gap: 24px; }
+  .vl-work .vl-at-compare .vl-vc-compare-desktop { width: 100%; }
+  .vl-work .vl-at-compare .vl-vc-compare-mobile { width: 70%; }
+  .vl-work .vl-at-live { margin-top: 14px; text-align: left; }
+  .vl-work .vl-at-stack { gap: 8px; margin-top: 25px; }
+  .vl-work .vl-at-stack img { border-radius: 3.64px; }
+  .vl-work .vl-at-day { margin-top: 25px; padding: 24px 0 18px 0; border-radius: 3.64px; }
+  .vl-work .vl-at-day-track { width: 76%; }
+  .vl-work .vl-at-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+  .vl-work .vl-at-tabs button { padding: 10px 8px; font-size: 16px; }
+  .vl-work .vl-detail-at .vl-vc-full { margin-top: 20px; }
+}
+body.mobile .vl-work .vl-at-hero { flex-wrap: wrap; gap: 16px; margin-top: 40px; padding: 24px; border-radius: 3.64px; }
+body.mobile .vl-work .vl-at-hero img:nth-child(n) { width: calc(50% - 8px); border-radius: 10px; transform: none; }
+body.mobile .vl-work .vl-at-compare { gap: 24px; }
+body.mobile .vl-work .vl-at-compare .vl-vc-compare-desktop { width: 100%; }
+body.mobile .vl-work .vl-at-compare .vl-vc-compare-mobile { width: 70%; }
+body.mobile .vl-work .vl-at-live { margin-top: 14px; text-align: left; }
+body.mobile .vl-work .vl-at-stack { gap: 8px; margin-top: 25px; }
+body.mobile .vl-work .vl-at-stack img { border-radius: 3.64px; }
+body.mobile .vl-work .vl-at-day { margin-top: 25px; padding: 24px 0 18px 0; border-radius: 3.64px; }
+body.mobile .vl-work .vl-at-day-track { width: 76%; }
+body.mobile .vl-work .vl-at-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+body.mobile .vl-work .vl-at-tabs button { padding: 10px 8px; font-size: 16px; }
+body.mobile .vl-work .vl-detail-at .vl-vc-full { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .vl-work .vl-at-day-track img { transition: none; }
+}

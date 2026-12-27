@@ -176,6 +176,72 @@
 }
 .vl-about .vl-list li:before { content: none; }
 
+/* Polaroids: photo behind, paper frame (with a cut-out) on top.
+   Sizes are % of the 302 x 368 frame, so it scales as one piece. */
+.vl-about .vl-polaroids {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 41px;
+  width: 1020px;
+  max-width: 100%;
+  margin: 110px auto 20px auto;
+}
+.vl-about .vl-polaroid {
+  position: relative;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-flex: 0 1 302px;
+  flex: 0 1 302px;
+  width: 302px;
+  min-width: 0;
+  aspect-ratio: 302 / 368;
+  margin: 0;
+  padding: 0;
+  box-shadow: -1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+/* Repeats for the endless strip on mobile (js/polaroids.js) */
+.vl-about .vl-polaroid-copy { display: none; }
+.vl-about .vl-polaroid-1 { transform: rotate(-4deg); }
+.vl-about .vl-polaroid-2 { transform: rotate(2deg); }
+.vl-about .vl-polaroid-3 { transform: rotate(5deg); }
+.vl-about .vl-polaroid img {
+  position: absolute !important;
+  top: 3.01% !important;
+  left: 2.93% !important;
+  display: block !important;
+  width: 93.82% !important;
+  height: 79.15% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.vl-about .vl-polaroid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: url("../images/about/polaroid-frame.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.vl-about .vl-polaroid figcaption {
+  position: absolute;
+  z-index: 1;
+  top: 81.8%;
+  left: 6.4%;
+  right: 6.4%;
+  margin: 0;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 400;
+  color: #6e2517;
+}
+
 /* ---------- Mobile (designed at 414px) ----------
    Same rules twice: once for narrow windows, once for
    Cargo's body.mobile class on phones. */
@@ -197,10 +263,14 @@
     justify-content: flex-start;
     margin-top: 40px;
   }
-  .vl-about .vl-list { margin: 0; width: 217px; }
-  .vl-about .vl-list + .vl-list { width: 150px; }
+  .vl-about .vl-list { margin: 0; width: calc(100% - 135px); padding-right: 12px; }
+  .vl-about .vl-list + .vl-list { width: 135px; padding-right: 0; }
   .vl-about .vl-list.vl-list-wide { width: 100%; margin-top: 40px; }
   .vl-about .vl-list li { font-size: 18px; line-height: 22px; }
+  .vl-about .vl-polaroids { position: relative; -webkit-justify-content: flex-start; justify-content: flex-start; gap: 0; width: auto; max-width: none; margin: 40px -30px 0 -30px; padding: 24px 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .vl-about .vl-polaroids::-webkit-scrollbar { display: none; }
+  .vl-about .vl-polaroid { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 302px; max-width: 84vw; margin-left: -20px; }
+  .vl-about .vl-polaroid-copy { display: block; }
 }
 body.mobile .vl-about { padding: 0 22px 60px 22px; }
 body.mobile .vl-about .vl-back { top: 26px; right: 28px; font-size: 16px; line-height: 20px; }
@@ -219,10 +289,14 @@ body.mobile .vl-about .vl-lists {
   justify-content: flex-start;
   margin-top: 40px;
 }
-body.mobile .vl-about .vl-list { margin: 0; width: 217px; }
-body.mobile .vl-about .vl-list + .vl-list { width: 150px; }
+body.mobile .vl-about .vl-list { margin: 0; width: calc(100% - 135px); padding-right: 12px; }
+body.mobile .vl-about .vl-list + .vl-list { width: 135px; padding-right: 0; }
 body.mobile .vl-about .vl-list.vl-list-wide { width: 100%; margin-top: 40px; }
 body.mobile .vl-about .vl-list li { font-size: 18px; line-height: 22px; }
+body.mobile .vl-about .vl-polaroids { position: relative; -webkit-justify-content: flex-start; justify-content: flex-start; gap: 0; width: auto; max-width: none; margin: 40px -30px 0 -30px; padding: 24px 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+body.mobile .vl-about .vl-polaroids::-webkit-scrollbar { display: none; }
+body.mobile .vl-about .vl-polaroid { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 302px; max-width: 84vw; margin-left: -20px; }
+body.mobile .vl-about .vl-polaroid-copy { display: block; }
 /* ---------- Case study placeholder ---------- */
 .vl-about .vl-placeholder {
   max-width: 640px;

@@ -1066,3 +1066,60 @@ body.mobile .vl-work .vl-detail-at .vl-vc-full { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) {
   .vl-work .vl-at-day-track img { transition: none; }
 }
+
+/* ---------- Expand button on the scrolling full-page designs ----------
+   Desktop only. js/expand.js wraps each frame, adds the button, and opens
+   the design in the lightbox. */
+.vl-work .vl-vc-frame { position: relative; min-width: 0; }
+.vl-work .vl-vc-frame-desktop { flex: 680; }
+.vl-work .vl-vc-frame-mobile { flex: 290; }
+.vl-work .vl-vc-frame .vl-vc-scroll { transition: box-shadow 0.25s ease; }
+.vl-work .vl-vc-expand {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid #6e2517;
+  border-radius: 50%;
+  color: #6e2517;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.vl-work .vl-vc-expand:hover { background: #ece0f7; }
+.vl-work .vl-vc-expand:focus-visible { outline: 2px solid #6e2517; outline-offset: 2px; }
+/* With a mouse, the button appears when the design is hovered (or reached
+   by keyboard). Touch screens have no hover, so there it always shows. */
+@media (hover: hover) {
+  .vl-work .vl-vc-expand { opacity: 0; }
+  .vl-work .vl-vc-frame:hover .vl-vc-expand,
+  .vl-work .vl-vc-scroll:focus-visible + .vl-vc-expand,
+  .vl-work .vl-vc-expand:focus-visible { opacity: 1; }
+}
+@media (hover: hover) and (min-width: 769px) {
+  .vl-work .vl-vc-frame:hover .vl-vc-scroll { box-shadow: 0 0 15px rgba(222, 196, 239, 0.5); }
+}
+.vl-lightbox-page { outline: none; }
+.vl-lightbox-page .vl-lightbox-inner {
+  width: 1440px;
+  max-width: calc(100% - 160px);
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(60, 30, 20, 0.25);
+}
+.vl-lightbox-page-mobile .vl-lightbox-inner { width: 430px; }
+.vl-lightbox-page .vl-lightbox-inner img { border-radius: 0; box-shadow: none; }
+@media (max-width: 768px) {
+  .vl-work .vl-vc-frame { flex: none; }
+  .vl-work .vl-vc-expand { display: none; }
+}
+body.mobile .vl-work .vl-vc-frame { flex: none; }
+body.mobile .vl-work .vl-vc-expand { display: none; }

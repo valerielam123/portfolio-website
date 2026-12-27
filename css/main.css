@@ -14,7 +14,7 @@
      text / borders   #6e2517
      panel            #ffffff
      stat cards       #fbf8f3
-     inactive tabs    #f3f3f1 (Web), #fbf8f3 (Personal)
+     inactive tabs    #fbf8f3
      tab/panel shadow #d8d2c6
      filter pills     #d6c3ec border, #ece0f7 when active
      hover glow       #dec4ef at 50%, 15px blur
@@ -101,7 +101,7 @@
   width: 250px;
   height: 64px;
   margin-right: 24px;
-  background: #f3f3f1;
+  background: #fbf8f3;
   border: 1px solid #6e2517 !important;
   border-bottom: 0 !important;
   border-radius: 22px 22px 0 0;
@@ -111,12 +111,7 @@
   line-height: 1;
   font-weight: 400;
 }
-.vl-work .vl-tab + .vl-tab + .vl-tab { background: #fbf8f3; }
-/* The Personal tab's cream rule above is more specific than a plain
-   :hover or .vl-tab-active, so name it here too or it stays cream. */
-.vl-work .vl-tab:hover,
-.vl-work .vl-tab + .vl-tab + .vl-tab:hover,
-.vl-work .vl-tab + .vl-tab + .vl-tab.vl-tab-active { background: #ffffff; }
+.vl-work .vl-tab:hover { background: #ffffff; }
 .vl-work .vl-tab.vl-tab-active {
   height: 79px;
   margin-bottom: -1px;

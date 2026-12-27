@@ -18,7 +18,7 @@
      tab/panel shadow #d8d2c6
      filter pills     #d6c3ec border, #ece0f7 when active
      hover glow       #dec4ef at 50%, 15px blur
-     lightbox veil    #ffffff at 35%
+     lightbox veil    #000000 at 35%
    ===================================================== */
 
 /* ---------- Base ---------- */
@@ -344,7 +344,7 @@ body.mobile .vl-work .vl-email.vl-hide { display: none !important; }
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
   cursor: -webkit-zoom-out;
   cursor: zoom-out;
   opacity: 0;
